@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صناعة المحتوى في عصر الذكاء الاصطناعي | دليل تفاعلي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chosen Palette: Warm Neutrals & Sage Green -->
+    <!-- 
+         Primary Background: #FAF9F6 (Off-white/Cream)
+         Secondary Background: #F3F4F6 (Light Gray)
+         Primary Text: #1F2937 (Dark Gray)
+         Accent Color: #10B981 (Emerald/Sage Green - representing growth and AI)
+         Secondary Accent: #F59E0B (Amber - representing creativity/human element)
+    -->
+    
+    <!-- Application Structure Plan: 
+         1. Hero Section: Introduces the core philosophy "Human First | AI Second".
+         2. The Why (Dashboard Cards): Interactive cards explaining the 4 pillars of why AI is useful (Speed, Cost, etc.).
+         3. The Framework (Interactive Timeline): A horizontal scrolling interactive flow representing the content creation pipeline. Clicking a step reveals details below it.
+         4. The Toolbox (Filterable Grid): Categorized list of tools mentioned in the report (Video, Audio, Design, Script).
+         5. Deep Dive - Concept & Script: Interactive elements to explain the "Concept Sheet" and Script structure.
+         6. Analytics & Iteration (Chart): A visual representation of the "Iteration" concept using Chart.js.
+         This structure transforms the linear PDF into a functional dashboard where users can jump to the tools or phases they need.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. "Why AI" -> Goal: Inform -> Interactive Cards -> Hover/Click to expand text.
+         2. "Framework" -> Goal: Process -> Interactive Timeline -> JavaScript updates content area.
+         3. "Human vs AI" -> Goal: Compare -> Comparison List -> Side-by-side layout.
+         4. "Iteration Curve" -> Goal: Trends -> Line Chart (Chart.js) -> Visualizes the "Learning from mistakes" concept mentioned in the report.
+         5. "Toolbox" -> Goal: Organize -> Filterable Grid -> Buttons filter the list of tools based on category (Video, Audio, etc.).
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF9F6;
+            color: #1F2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .step-active {
+            background-color: #10B981;
+            color: white;
+            border-color: #10B981;
+        }
+        .step-inactive {
+            background-color: white;
+            color: #6B7280;
+            border-color: #D1D5DB;
+        }
+        .tool-card {
+            transition: all 0.3s ease;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-gray-800"><i class="fa-solid fa-robot text-emerald-500 ml-2"></i>صناعة المحتوى الذكي</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="#philosophy" class="text-gray-600 hover:text-emerald-600 px-3 py-2 text-sm font-medium">الفلسفة</a>
+                    <a href="#benefits" class="text-gray-600 hover:text-emerald-600 px-3 py-2 text-sm font-medium">الأهمية</a>
+                    <a href="#framework" class="text-gray-600 hover:text-emerald-600 px-3 py-2 text-sm font-medium">خطوات العمل</a>
+                    <a href="#tools" class="text-gray-600 hover:text-emerald-600 px-3 py-2 text-sm font-medium">الأدوات</a>
+                    <a href="#analytics" class="text-gray-600 hover:text-emerald-600 px-3 py-2 text-sm font-medium">التحليل</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="#philosophy" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">الفلسفة</a>
+            <a href="#benefits" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">الأهمية</a>
+            <a href="#framework" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">خطوات العمل</a>
+            <a href="#tools" class="block px-4 py-2 text-base font-medium text-gray-700 hover:bg-gray-50">الأدوات</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white" id="philosophy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+                صناعة المحتوى في عصر <span class="text-emerald-600">الذكاء الاصطناعي</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
+                كيف تستخدم أدوات الذكاء الاصطناعي بفكرك أنت، لتخرج محتوى يعتمد على رؤيتك وليس على الأداة.
+            </p>
+            
+            <div class="mt-12 flex flex-col md:flex-row justify-center items-center gap-8">
+                <!-- Human First Concept -->
+                <div class="bg-emerald-50 rounded-2xl p-6 w-full md:w-1/3 border-2 border-emerald-100">
+                    <div class="text-emerald-600 text-3xl mb-2"><i class="fa-solid fa-user"></i></div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Human First</h2>
+                    <p class="text-gray-600 font-semibold">الإنسان أولاً</p>
+                    <ul class="mt-4 text-sm text-gray-600 text-right list-disc list-inside space-y-1">
+                        <li>الإحساس والذوق</li>
+                        <li>الوعي بالسياق</li>
+                        <li>اتخاذ القرار</li>
+                        <li>الإبداع والرؤية</li>
+                    </ul>
+                </div>
+
+                <div class="text-2xl text-gray-300 transform md:rotate-0 rotate-90">
+                    <i class="fa-solid fa-arrow-left hidden md:block"></i>
+                    <i class="fa-solid fa-arrow-down md:hidden"></i>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-6 w-full md:w-1/3 border-2 border-gray-200">
+                    <div class="text-gray-500 text-3xl mb-2"><i class="fa-solid fa-microchip"></i></div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">AI Second</h2>
+                    <p class="text-gray-500 font-semibold">الذكاء الاصطناعي ثانياً</p>
+                    <ul class="mt-4 text-sm text-gray-500 text-right list-disc list-inside space-y-1">
+                        <li>التنفيذ والمعالجة</li>
+                        <li>التسريع والتنظيم</li>
+                        <li>الاقتراح</li>
+                        <li>تحسين الجودة</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p class="mt-8 text-sm text-gray-400">بناءً على تقرير: Mohamed Shaban | Content Creator</p>
+        </div>
+    </header>
+
+    <!-- Section 1: Why AI? (Inform) -->
+    <section id="benefits" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">لماذا الذكاء الاصطناعي مهم لصانع المحتوى؟</h2>
+                <p class="mt-2 text-gray-600">أربع ركائز أساسية تجعل الـ AI شريكاً لا غنى عنه</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="toggleBenefit('benefit1')">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">سرعة التنفيذ</h3>
+                    <p class="text-gray-600 text-sm">تقليل الوقت بين الفكرة والتنفيذ، وتسريع مراحل التحضير.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="toggleBenefit('benefit2')">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-money-bill-wave text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">كفاءة التكلفة</h3>
+                    <p class="text-gray-600 text-sm">توفير بدائل رقمية لموارد مكلفة، مما يسمح بالعمل بإمكانيات أقل.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="toggleBenefit('benefit3')">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lightbulb text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">تجربة الأفكار</h3>
+                    <p class="text-gray-600 text-sm">إمكانية تجربة عدد أكبر من الأفكار في وقت أقل وتقليل المخاطرة.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group" onclick="toggleBenefit('benefit4')">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">تحسين الجودة</h3>
+                    <p class="text-gray-600 text-sm">تحسين الشكل والتنظيم والجودة الفنية مع الحفاظ على اللمسة البشرية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: The Framework (Interactive Timeline) -->
+    <section id="framework" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">إطار عمل صناعة المحتوى</h2>
+                <p class="text-gray-600 max-w-3xl">
+                    المحتوى ليس مجرد ضغط زر. إنها رحلة تبدأ بالفكرة وتنتهي بالتحليل. 
+                    استخدم هذا الشريط التفاعلي لاستكشاف كل مرحلة ومعرفة دورك ودور الـ AI فيها.
+                </p>
+            </div>
+
+            <!-- Timeline Nav -->
+            <div class="flex overflow-x-auto pb-4 space-x-reverse space-x-4 mb-8" id="timeline-steps">
+                <!-- Steps injected via JS -->
+            </div>
+
+            <!-- Active Content Display -->
+            <div class="bg-gray-50 rounded-2xl p-8 border border-gray-200 transition-all duration-300" id="framework-content">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="w-full md:w-1/2">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span id="step-icon" class="text-2xl text-emerald-600 bg-emerald-100 p-3 rounded-full"><i class="fa-solid fa-brain"></i></span>
+                            <h3 id="step-title" class="text-2xl font-bold text-gray-800">الفكرة (Idea)</h3>
+                        </div>
+                        <p id="step-desc" class="text-gray-600 mb-6 leading-relaxed">
+                            الفكرة الصبح بتتولد لما الموضوع يتقابل مع الجمهور المناسب. الذكاء الاصطناعي يساعدك تطور الفكرة لكن عمره ما هيخلقها من لا شيء.
+                        </p>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-r-4 border-emerald-500">
+                            <h4 class="font-bold text-gray-800 mb-2">المعادلة الذهبية:</h4>
+                            <p id="step-key" class="text-sm text-gray-600">الموضوع + الجمهور = الفكرة الناجحة</p>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 bg-white rounded-xl p-6 shadow-sm">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">تفاصيل المرحلة</h4>
+                        <div id="step-details" class="space-y-3">
+                            <!-- Details injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Deep Dives (Interactive Modules) -->
+    <section id="deep-dive" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-10 text-center">تعمّق في التفاصيل</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Module 1: Scripting -->
+                <div class="bg-white rounded-2xl shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800"><i class="fa-solid fa-pen-nib ml-2 text-amber-500"></i>كتابة السكريبت</h3>
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full">الأساس</span>
+                    </div>
+                    
+                    <p class="text-gray-600 text-sm mb-6">السكريبت ليس مجرد كلام، هو رسالة تترتب بتسلسل. أي سكريبت قوي مبني على 3 أجزاء:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="toggleAccordion('hook')" class="w-full px-4 py-3 bg-gray-50 text-right font-semibold text-gray-700 hover:bg-gray-100 flex justify-between items-center">
+                                <span>1. البداية (The Hook)</span>
+                                <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+                            </button>
+                            <div id="hook" class="hidden px-4 py-3 bg-white text-sm text-gray-600 border-t border-gray-100">
+                                بداية تشد الانتباه. لازم تكون عارف عايز المشاهد يحس بإيه أول ما الفيديو يبدأ.
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="toggleAccordion('body')" class="w-full px-4 py-3 bg-gray-50 text-right font-semibold text-gray-700 hover:bg-gray-100 flex justify-between items-center">
+                                <span>2. الوسط (The Body)</span>
+                                <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+                            </button>
+                            <div id="body" class="hidden px-4 py-3 bg-white text-sm text-gray-600 border-t border-gray-100">
+                                جزء الشرح والتوضيح. هنا بتقدم القيمة الحقيقية وتجاوب على أسئلة الجمهور.
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="toggleAccordion('outro')" class="w-full px-4 py-3 bg-gray-50 text-right font-semibold text-gray-700 hover:bg-gray-100 flex justify-between items-center">
+                                <span>3. النهاية (The Outro)</span>
+                                <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+                            </button>
+                            <div id="outro" class="hidden px-4 py-3 bg-white text-sm text-gray-600 border-t border-gray-100">
+                                نهاية تقفل وتسيب أثر. حدد الـ Call to Action: عايز المشاهد يعمل إيه؟
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: Video Production Checklist -->
+                <div class="bg-white rounded-2xl shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-800"><i class="fa-solid fa-video ml-2 text-blue-500"></i>أساسيات الفيديو</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">الجودة</span>
+                    </div>
+
+                    <p class="text-gray-600 text-sm mb-6">الفيديو الجيد لا يحتاج بالضرورة لمؤثرات، بل يحتاج لتصوير مضبوط:</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="text-blue-500 text-2xl mb-2"><i class="fa-solid fa-crop-simple"></i></div>
+                            <h4 class="font-bold text-gray-800 text-sm mb-1">الكادر (Framing)</h4>
+                            <p class="text-xs text-gray-500">توازن الصورة، مساحة آمنة، اتجاه النظر.</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="text-yellow-500 text-2xl mb-2"><i class="fa-regular fa-lightbulb"></i></div>
+                            <h4 class="font-bold text-gray-800 text-sm mb-1">الإضاءة (Lighting)</h4>
+                            <p class="text-xs text-gray-500">إضاءة واضحة، اتجاه ضوء، ظل طبيعي.</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <div class="text-green-500 text-2xl mb-2"><i class="fa-solid fa-person-walking"></i></div>
+                            <h4 class="font-bold text-gray-800 text-sm mb-1">الحركة (Movement)</h4>
+                            <p class="text-xs text-gray-500">حركة هادية، ثبات الكاميرا، انتقالات بسيطة.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: The Toolbox (Filterable Grid) -->
+    <section id="tools" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">أدوات الذكاء الاصطناعي</h2>
+                <p class="text-gray-600 mt-2">الأداة وسيلة، والفهم هو الأساس. اختر الأداة المناسبة لمرحلتك.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="filterTools('all')" class="tool-filter px-4 py-2 rounded-full text-sm font-medium bg-gray-800 text-white shadow-md active-filter" data-category="all">الكل</button>
+                <button onclick="filterTools('script')" class="tool-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border hover:bg-gray-50" data-category="script">كتابة السكريبت</button>
+                <button onclick="filterTools('design')" class="tool-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border hover:bg-gray-50" data-category="design">التصميم والهوية</button>
+                <button onclick="filterTools('video')" class="tool-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border hover:bg-gray-50" data-category="video">الفيديو والمونتاج</button>
+                <button onclick="filterTools('audio')" class="tool-filter px-4 py-2 rounded-full text-sm font-medium bg-white text-gray-600 border hover:bg-gray-50" data-category="audio">الصوت والموسيقى</button>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="tools-grid">
+                <!-- Tool Cards injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Analytics & Iteration (Chart) -->
+    <section id="analytics" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-1/3">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">التحليل والتطوير (Iteration)</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        التحليل مش محاسبة، التحليل بوصلة للي جاي. فهم التفاعل وقراءة الأرقام بذكاء يساعدك في تحويل النتائج لقرارات.
+                    </p>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-amber-500">
+                        <h4 class="font-bold text-gray-800 mb-2">قاعدة ذهبية:</h4>
+                        <p class="text-sm text-gray-600">المحتوى مش بيكتمل، المحتوى بيتطور. كل رقم هو فرصة تحسين مش حكم نهائي.</p>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-2/3">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">منحنى التعلم والتطوير</h3>
+                        <!-- Chart Container -->
+                        <div class="chart-container">
+                            <canvas id="iterationChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-gray-400 mt-4">رسم توضيحي يعكس فكرة "التجربة والتعلم من الأخطاء" الواردة في التقرير</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold mb-4">ابدأ الآن</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+                "حاولت في السيشن ده أوضح كل الأمور... طول ما إنت بتحاول وبتجرب، اعرف إنك مصيرك هتوصل."
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#framework" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-bold transition-colors">
+                    ابدأ التخطيط
+                </a>
+            </div>
+            <p class="mt-12 text-gray-600 text-sm">
+                Based on "AI-Powered Content Creation" by Mohamed Shaban
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Data Source
+        const toolsData = [
+            { name: "ChatGPT", category: "script", desc: "توليد أفكار، إعادة صياغة، تبسيط النص.", icon: "fa-message" },
+            { name: "Claude", category: "script", desc: "تنظيم السكريبتات الطويلة، الحفاظ على نبرة بشرية.", icon: "fa-robot" },
+            { name: "Google Docs AI", category: "script", desc: "تحسين الصياغة اللغوية وتصحيح الأخطاء.", icon: "fa-file-lines" },
+            { name: "Notion AI", category: "script", desc: "تجميع الأفكار وترتيبها بشكل قابل للتنفيذ.", icon: "fa-clipboard-list" },
+            
+            { name: "Canva", category: "design", desc: "تصميم سريع، أغلفة ريلز، توحيد الذوق.", icon: "fa-palette" },
+            { name: "Midjourney", category: "design", desc: "توليد صور إبداعية بجودة عالية.", icon: "fa-image" },
+            { name: "Adobe Firefly", category: "design", desc: "تعديل العناصر داخل الصور وتوليد ستايل مخصص.", icon: "fa-pen-to-square" },
+            { name: "Leonardo AI", category: "design", desc: "توليد أصول اللعبة والهوية البصرية.", icon: "fa-shapes" },
+            
+            { name: "CapCut", category: "video", desc: "مونتاج سريع، قوالب جاهزة، مناسب للسوشيال.", icon: "fa-scissors" },
+            { name: "Runway", category: "video", desc: "إزالة خلفيات، تحريك مشاهد بالذكاء الاصطناعي.", icon: "fa-film" },
+            { name: "Pika Labs", category: "video", desc: "إنشاء مشاهد فيديو قصيرة بأسلوب سينمائي.", icon: "fa-clapperboard" },
+            { name: "Luma AI", category: "video", desc: "تحويل الأفكار لمشاهد واقعية متحركة.", icon: "fa-cube" },
+            
+            { name: "ElevenLabs", category: "audio", desc: "تحويل النص لتعليق صوتي واقعي.", icon: "fa-microphone-lines" },
+            { name: "Adobe Podcast", category: "audio", desc: "تحسين وتنقية جودة الصوت تلقائياً.", icon: "fa-wand-magic" },
+            { name: "AIVA", category: "audio", desc: "توليد موسيقى خلفية للمحتوى.", icon: "fa-music" }
+        ];
+
+        const frameworkSteps = [
+            { 
+                id: "step1", 
+                title: "الفكرة (Idea)", 
+                icon: "fa-brain", 
+                desc: "تحديد الموضوع والجمهور. الإجابة على: ليه؟ عشان إيه؟ لمين؟",
+                details: [
+                    "<strong>الموضوع:</strong> عمق، زاوية، قيمة.",
+                    "<strong>الجمهور:</strong> اهتمامات، مشاكل، لغة.",
+                    "<strong>Concept Sheet:</strong> تحويل الإحساس لشكل واضح."
+                ]
+            },
+            { 
+                id: "step2", 
+                title: "البحث (Research)", 
+                icon: "fa-magnifying-glass", 
+                desc: "تحويل المعلومات لأفكار. المحتوى مبني على فهم مش انطباع.",
+                details: [
+                    "تحليل المحتوى المشابه.",
+                    "تحديد المصادر الموثوقة.",
+                    "اكتشاف الفجوة التي يمكن تقديمها."
+                ]
+            },
+            { 
+                id: "step3", 
+                title: "السكريبت (Script)", 
+                icon: "fa-pen-fancy", 
+                desc: "تحويل الأفكار لرسائل واضحة. السكريبت أداة توجيه.",
+                details: [
+                    "<strong>الهيكل:</strong> بداية، وسط، نهاية.",
+                    "<strong>النبرة:</strong> رسمي ولا بسيط؟",
+                    "<strong>الهدف:</strong> المشاهد يفهم إيه؟"
+                ]
+            },
+            { 
+                id: "step4", 
+                title: "الهوية (Identity)", 
+                icon: "fa-fingerprint", 
+                desc: "بناء شكل وروح للمحتوى. الهوية إحساس بيتكرر.",
+                details: [
+                    "<strong>Tone of Voice:</strong> طريقة الكلام.",
+                    "<strong>Visual Style:</strong> الألوان وأسلوب التصميم.",
+                    "<strong>Feeling:</strong> ثقة، راحة، قرب."
+                ]
+            },
+            { 
+                id: "step5", 
+                title: "التنفيذ (Production)", 
+                icon: "fa-video", 
+                desc: "التصوير، الصوت، والمونتاج. الفيديو الكويس مش محتاج مؤثرات.",
+                details: [
+                    "<strong>فيديو:</strong> كادر، إضاءة، حركة.",
+                    "<strong>صوت:</strong> وضوح، توازن، خلو من التشويش.",
+                    "<strong>أدوات:</strong> استخدام AI للتسريع."
+                ]
+            },
+            { 
+                id: "step6", 
+                title: "النشر والتحليل", 
+                icon: "fa-chart-line", 
+                desc: "توصيل المحتوى للجمهور والتعلم من النتائج.",
+                details: [
+                    "<strong>توزيع:</strong> تكييف المحتوى للمنصات.",
+                    "<strong>تحليل:</strong> فهم سلوك المشاهد.",
+                    "<strong>تطوير:</strong> تحويل النتائج لقرارات."
+                ]
+            }
+        ];
+
+        // --- Logic: Tools Filter ---
+        function renderTools(category) {
+            const grid = document.getElementById('tools-grid');
+            grid.innerHTML = '';
+            
+            const filtered = category === 'all' ? toolsData : toolsData.filter(t => t.category === category);
+            
+            filtered.forEach(tool => {
+                let colorClass = "bg-white";
+                let iconColor = "text-gray-600";
+                
+                if(tool.category === 'script') iconColor = "text-amber-500";
+                if(tool.category === 'design') iconColor = "text-purple-500";
+                if(tool.category === 'video') iconColor = "text-blue-500";
+                if(tool.category === 'audio') iconColor = "text-red-500";
+
+                const card = `
+                    <div class="tool-card bg-white p-6 rounded-xl border border-gray-100 shadow-sm flex flex-col items-start h-full">
+                        <div class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center mb-4 ${iconColor}">
+                            <i class="fa-solid ${tool.icon}"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">${tool.name}</h4>
+                        <p class="text-sm text-gray-500 flex-grow">${tool.desc}</p>
+                        <span class="mt-4 text-xs font-semibold px-2 py-1 bg-gray-100 text-gray-600 rounded capitalize">${tool.category}</span>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterTools(category) {
+            renderTools(category);
+            // Update buttons state
+            document.querySelectorAll('.tool-filter').forEach(btn => {
+                if(btn.getAttribute('data-category') === category) {
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                    btn.classList.add('bg-gray-800', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-gray-600');
+                    btn.classList.remove('bg-gray-800', 'text-white');
+                }
+            });
+        }
+
+        // --- Logic: Framework Timeline ---
+        let currentStepIndex = 0;
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-steps');
+            container.innerHTML = '';
+            
+            frameworkSteps.forEach((step, index) => {
+                const isActive = index === currentStepIndex;
+                const activeClass = isActive ? 'step-active' : 'step-inactive';
+                
+                const stepHTML = `
+                    <button onclick="setStep(${index})" class="flex-shrink-0 flex items-center space-x-reverse space-x-2 px-6 py-3 rounded-full border transition-all ${activeClass}">
+                        <i class="fa-solid ${step.icon}"></i>
+                        <span class="font-bold whitespace-nowrap">${step.title}</span>
+                    </button>
+                `;
+                container.innerHTML += stepHTML;
+            });
+            
+            updateStepContent(currentStepIndex);
+        }
+
+        function setStep(index) {
+            currentStepIndex = index;
+            renderTimeline(); // Re-render nav to update styling
+        }
+
+        function updateStepContent(index) {
+            const step = frameworkSteps[index];
+            document.getElementById('step-title').textContent = step.title;
+            document.getElementById('step-desc').textContent = step.desc;
+            
+            // Icon update with animation
+            const iconEl = document.getElementById('step-icon');
+            iconEl.innerHTML = `<i class="fa-solid ${step.icon}"></i>`;
+            
+            // Key takeaway logic (simplified for demo)
+            const keyEl = document.getElementById('step-key');
+            if(index === 0) keyEl.textContent = "الموضوع + الجمهور = الفكرة الناجحة";
+            else if(index === 1) keyEl.textContent = "فهم السياق العام للمحتوى";
+            else if(index === 2) keyEl.textContent = "السكريبت رسالة بتتقال بترتيب";
+            else if(index === 3) keyEl.textContent = "الهوية مش شكل، الهوية إحساس";
+            else if(index === 4) keyEl.textContent = "جودة التنفيذ تحترم وقت المشاهد";
+            else keyEl.textContent = "كل رقم هو معلومة للتجربة اللي بعدها";
+
+            // Details list
+            const detailsContainer = document.getElementById('step-details');
+            detailsContainer.innerHTML = step.details.map(d => 
+                `<div class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                    <p class="text-sm text-gray-600">${d}</p>
+                 </div>`
+            ).join('');
+        }
+
+        // --- Logic: Accordion ---
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+        
+        // --- Logic: Benefit Cards ---
+        function toggleBenefit(id) {
+            // Simple visual feedback - could be expanded to a modal
+            // console.log("Benefit clicked:", id);
+        }
+
+        // --- Chart.js: Iteration Chart ---
+        function initChart() {
+            const ctx = document.getElementById('iterationChart').getContext('2d');
+            
+            // Data representing "Quality/Understanding" over "Attempts"
+            // Shows that first attempt is hard, then it dips (learning curve), then rises
+            const data = {
+                labels: ['التجربة 1', 'التجربة 2', 'التجربة 3', 'التجربة 4', 'التجربة 5', 'التجربة 6'],
+                datasets: [{
+                    label: 'جودة المحتوى وفهم الجمهور',
+                    data: [20, 35, 30, 50, 75, 90], // Simulation of improvement
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#10B981',
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            };
+
+            const config = {
+                type: 'line',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: { font: { family: "'Cairo', sans-serif" } }
+                        },
+                        tooltip: {
+                            rtl: true,
+                            titleFont: { family: "'Cairo', sans-serif" },
+                            bodyFont: { family: "'Cairo', sans-serif" },
+                            callbacks: {
+                                label: function(context) {
+                                    if (context.dataIndex === 0) return "البداية: محاولة وفشل";
+                                    if (context.dataIndex === 2) return "التعلم من الأخطاء";
+                                    if (context.dataIndex === 5) return "التطوير المستمر والوصول";
+                                    return context.formattedValue + "% جودة";
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: 'مستوى الجودة والتأثير', font: { family: "'Cairo', sans-serif" } }
+                        },
+                        x: {
+                            title: { display: true, text: 'عدد المحاولات', font: { family: "'Cairo', sans-serif" } }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTools('all');
+            renderTimeline();
+            initChart();
+        });
+
+    </script>
+</body>
+</html>
